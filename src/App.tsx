@@ -1,29 +1,25 @@
-import Header from "./components/Header";
-import ProductList from "./components/ProductList";
-import Footer from "./components/Footer";
-import { products } from "./data/products";
-import { filterProducts } from "./utils/product";
+import { Route, Routes } from "react-router";
+import Layout from "./components/Layout";
+import HomePage from "./pages/HomePage";
+import ProductDetailPage from "./pages/ProductDetailPage";
+import CategoryPage from "./pages/CategoryPage";
+import CartPage from "./pages/CartPage";
+import AboutPage from "./pages/AboutPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import "./App.css";
 
 function App() {
-  const cheapProducts = filterProducts(products, {
-    maxPrice: 300000,
-    sort: "asc",
-  });
-  const electronics = filterProducts(products, { category: "Điện tử" });
-  const lowStockProducts = products.filter((p) => p.stock >= 1 && p.stock <= 5);
-
   return (
-    <>
-      <Header />
-      <main>
-        <ProductList title="Sản phẩm nổi bật" items={products} />
-        <ProductList title="Giá dưới 300.000 đ" items={cheapProducts} />
-        <ProductList title="Đồ điện tử" items={electronics} />
-        <ProductList title="Sản phẩm sắp hết hàng" items={lowStockProducts} />
-      </main>
-      <Footer />
-    </>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="products/:id" element={<ProductDetailPage />} />
+        <Route path="category/:name" element={<CategoryPage />} />
+        <Route path="cart" element={<CartPage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 
