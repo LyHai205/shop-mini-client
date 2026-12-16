@@ -4,6 +4,7 @@ export type Product = {
   price: number;
   image: string;
   category: string;
+  categoryId?: number;
   stock: number;
   description?: string;
 };
@@ -15,6 +16,7 @@ export const products: Product[] = [
     price: 150000,
     image: "/images/ao-thun.jpg",
     category: "Thời trang",
+    categoryId: 1,
     stock: 12,
   },
   {
@@ -23,6 +25,7 @@ export const products: Product[] = [
     price: 420000,
     image: "/images/quan-jean.jpg",
     category: "Thời trang",
+    categoryId: 1,
     stock: 5,
   },
   {
@@ -31,6 +34,7 @@ export const products: Product[] = [
     price: 690000,
     image: "/images/tai-nghe.jpg",
     category: "Điện tử",
+    categoryId: 2,
     stock: 0,
   },
   {
@@ -39,6 +43,7 @@ export const products: Product[] = [
     price: 185000,
     image: "/images/binh-nuoc.jpg",
     category: "Gia dụng",
+    categoryId: 3,
     stock: 20,
   },
   {
@@ -47,6 +52,7 @@ export const products: Product[] = [
     price: 550000,
     image: "/images/balo.jpg",
     category: "Phụ kiện",
+    categoryId: 4,
     stock: 8,
   },
   {
@@ -55,6 +61,7 @@ export const products: Product[] = [
     price: 245000,
     image: "/images/chuot.jpg",
     category: "Điện tử",
+    categoryId: 2,
     stock: 15,
   },
 ];

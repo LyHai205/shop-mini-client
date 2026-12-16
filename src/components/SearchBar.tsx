@@ -1,15 +1,13 @@
-import type { SortOrder } from "../utils/product";
+import type { Category, ProductSort } from "../types/api";
 
 type Props = {
   keyword: string;
-  category: string;
-  sort: SortOrder | "";
-  inStockOnly: boolean;
-  categories: string[];
+  categoryId: string;
+  sort: ProductSort;
+  categories: Category[];
   onKeywordChange: (value: string) => void;
   onCategoryChange: (value: string) => void;
-  onSortChange: (value: SortOrder | "") => void;
-  onInStockChange: (value: boolean) => void;
+  onSortChange: (value: ProductSort) => void;
 };
 
 export default function SearchBar(props: Props) {
@@ -22,32 +20,24 @@ export default function SearchBar(props: Props) {
         onChange={(e) => props.onKeywordChange(e.target.value)}
       />
       <select
-        value={props.category}
+        value={props.categoryId}
         onChange={(e) => props.onCategoryChange(e.target.value)}
       >
         <option value="">Tất cả danh mục</option>
         {props.categories.map((c) => (
-          <option key={c} value={c}>
-            {c}
+          <option key={c.id} value={c.id}>
+            {c.name}
           </option>
         ))}
       </select>
       <select
         value={props.sort}
-        onChange={(e) => props.onSortChange(e.target.value as SortOrder | "")}
+        onChange={(e) => props.onSortChange(e.target.value as ProductSort)}
       >
-        <option value="">Sắp xếp mặc định</option>
-        <option value="asc">Giá tăng dần</option>
-        <option value="desc">Giá giảm dần</option>
+        <option value="newest">Mới nhất</option>
+        <option value="price_asc">Giá tăng dần</option>
+        <option value="price_desc">Giá giảm dần</option>
       </select>
-      <label className="stock-check">
-        <input
-          type="checkbox"
-          checked={props.inStockOnly}
-          onChange={(e) => props.onInStockChange(e.target.checked)}
-        />
-        <span>Chỉ hiện sản phẩm còn hàng</span>
-      </label>
     </div>
   );
 }
