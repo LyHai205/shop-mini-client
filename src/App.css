@@ -542,3 +542,40 @@ main {
     grid-template-columns: 1fr;
   }
 }
+/* ---------- Lab 8: Auth & Admin ---------- */
+.auth-page {
+  max-width: 440px;
+  margin: 2.5rem auto;
+}
+
+.hello {
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #f8fafc;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.logout-btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
